@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo Profissional | Dra. Luzia Rayane G. de Lima</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Paleta de Cores inspirada na referência */
+            --bg-page: #e8e2dc;         /* Fundo da tela inteira (opcional) */
+            --bg-paper: #fefdfa;        /* Fundo do papel A4 */
+            --left-stripe: #e3d2c1;     /* Faixa esquerda bege escuro */
+            
+            --text-main: #3b302a;       /* Texto escuro quente */
+            --text-light: #61554e;      /* Texto suave */
+            
+            --pill-bg: #f0e6dd;         /* Fundo do card de contatos */
+            --divider-color: #dcccbc;   /* Linhas divisórias */
+            --accent: #bda28b;          /* Detalhes de ícones e bolinhas */
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            line-height: 1.5;
+        }
+
+        .resume-wrapper {
+            background-color: var(--bg-paper);
+            max-width: 950px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            padding: 4rem 4rem 4rem 5rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* Faixa bege lateral */
+        .resume-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 2.5rem;
+            background-color: var(--left-stripe);
+        }
+
+        /* HEADER SECTION */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .photo-wrapper {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            background-color: #d1c5b8; /* Cor que destaca a transparência */
+            position: relative;
+            z-index: 10;
+            margin-left: 0; /* Removido para centralizar melhor */
+            border: 4px solid var(--bg-paper);
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.08);    
+            /* Gradiente sutil para foto com fundo transparente */
+            background: radial-gradient(circle at top right, #fefdfa, #cfc1b4);
+        }
+
+        .photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .info-wrapper {
+            /* flex: 1; removido para o header agrupar e centralizar bem no meio da folha */
+        }
+
+        .name {
+            font-family: var(--font-display);
+            font-size: 2.3rem;
+            font-weight: 500;
+            color: var(--text-main);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 0.2rem;
+        }
+
+        .role {
+            font-family: var(--font-body);
+            font-size: 1.15rem;
+            color: var(--text-light);
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1.2rem;
+        }
+
+        .contact-pill {
+            background-color: var(--pill-bg);
+            border-radius: 25px;
+            padding: 1.2rem 1.5rem 1.2rem 4rem; 
+            margin-left: -4rem; /* Entra por debaixo da foto */
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .contact-row {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .contact-row span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        .contact-row i {
+            color: var(--accent);
+            font-size: 1rem;
+        }
+
+        @media (max-width: 860px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .photo-wrapper {
+                margin: 0 auto;
+            }
+            .contact-pill {
+                margin-left: 0;
+                padding-left: 1.5rem;
+                align-items: center;
+            }
+            .contact-row {
+                flex-direction: column;
+                gap: 0.6rem;
+                align-items: center;
+            }
+        }
+
+        /* SECTION TITLES & DIVIDERS */
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            color: var(--text-main);
+            font-weight: 500;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+
+        .section-divider {
+            border: none;
+            border-top: 1.5px solid var(--divider-color);
+            margin-bottom: 1.2rem;
+        }
+
+        /* PERFIL PROFISSIONAL */
+        .perfil-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .profile-text {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        /* CONTENT GRID (Duas colunas) */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ======== LEFT COLUMN ======== */
+        .left-col {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Formação */
+        .edu-item {
+            margin-bottom: 0.5rem;
+        }
+        .edu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.3rem;
+        }
+        .edu-header .title {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+        .edu-header .date {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-main);
+        }
+        .edu-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+
+        .social-badges {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            margin-top: 0.8rem;
+        }
+        
+        .social-badges a {
+            transition: transform 0.2s ease;
+            text-decoration: none;
+        }
+        
+        .social-badges a:hover {
+            transform: scale(1.05);
+        }
+
+        /* Idiomas com Barra de Progresso correspondente à foto */
+        .lang-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .progress-wrapper {
+            width: 80px;
+            height: 2px;
+            background-color: var(--divider-color);
+            position: relative;
+            margin-left: 1rem;
+        }
+
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Outros Cursos */
+        .course-item {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        .course-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            line-height: 1.3;
+        }
+        .course-title {
+            color: var(--text-light);
+        }
+        .course-date {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        /* ======== RIGHT COLUMN ======== */
+        .right-col {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .exp-item {
+            margin-bottom: 1.8rem;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.2rem;
+        }
+
+        .exp-title {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .exp-date {
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: var(--text-main);
+            white-space: nowrap;
+            margin-left: 1rem;
+        }
+
+        .exp-company {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .exp-desc {
+            margin-left: 1.2rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .exp-desc li {
+            margin-bottom: 0.3rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="resume-wrapper">
+        
+        <!-- HEADER -->
+        <header class="header">
+            <div class="photo-wrapper">
+                <img src="canva%20transparencia.png" alt="Dra. Luzia Rayane Gomes">
+            </div>
+            
+            <div class="info-wrapper">
+                <h1 class="name">Luzia Rayane G de Lima</h1>
+                <h2 class="role">Cirurgiã-Dentista</h2>
+                
+                <div class="contact-pill">
+                    <div class="contact-row">
+                        <span><i class="fa-solid fa-phone"></i> (85) 99630-9485</span>
+                        <span><i class="fa-solid fa-envelope"></i> drarayanegomes.odonto@gmail.com</span>
+                    </div>
+                    <div class="contact-row">
+                        <span><i class="fa-solid fa-location-dot"></i> José Walter - Fortaleza, CE</span>
+                        <span><i class="fa-solid fa-id-card-clip"></i> CRO/CE 16735</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- PERFIL PROFISSIONAL -->
+        <section class="perfil-section">
+            <h3 class="section-title">Perfil Profissional</h3>
+            <hr class="section-divider">
+            <p class="profile-text">
+                Dentista com sólida formação acadêmica e experiência prática em atendimento clínico, diagnóstico, e tratamentos odontológicos voltados para a saúde bucal. Com habilidade em trabalhar com equipes multidisciplinares, orientando pacientes sobre cuidados preventivos. Proativa, detalhista e apaixonada por transformar sorrisos e melhorar a qualidade de vida dos pacientes.
+            </p>
+        </section>
+
+        <!-- CONTENT GRID -->
+        <div class="content-grid">
+            
+            <!-- LEFT COLUMN -->
+            <div class="left-col">
+                
+                <!-- FORMAÇÃO -->
+                <section>
+                    <h3 class="section-title">Formação</h3>
+                    <hr class="section-divider">
+                    
+                    <div class="edu-item">
+                        <div class="edu-header">
+                            <span class="title">Cirurgiã-dentista</span>
+                            <span class="date">2024</span>
+                        </div>
+                        <div class="edu-desc">
+                            Graduanda pelo Centro Universitário Christus (UNICHRISTUS)
+                        </div>
+                    </div>
+                    
+                    <div class="social-badges">
+                        <a href="http://lattes.cnpq.br/4953305163465149" target="_blank" title="Currículo Lattes">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Lattes_Logo.png/320px-Lattes_Logo.png" alt="Lattes" style="height: 22px; object-fit: contain;" onerror="this.onerror=null; this.outerHTML='<span style=\'color: #0d4a8e; font-weight: bold; font-family: sans-serif; font-size: 13px;\'>LATTES</span>'">
+                        </a>
+                        <a href="https://www.linkedin.com/in/rayane-gomes/" target="_blank" title="LinkedIn">
+                            <i class="fa-brands fa-linkedin" style="color: #0077b5; font-size: 26px;"></i>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- IDIOMAS -->
+                <section>
+                    <h3 class="section-title">Idiomas</h3>
+                    <hr class="section-divider">
+                    
+                    <div class="lang-item">
+                        <span>Português nativo</span>
+                        <div class="progress-wrapper">
+                            <!-- Ponto no final indicando 100% -->
+                            <div class="progress-dot" style="left: 100%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="lang-item">
+                        <span>Inglês intermediário</span>
+                        <div class="progress-wrapper">
+                            <!-- Ponto no meio indicando intermediário -->
+                            <div class="progress-dot" style="left: 60%;"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- OUTROS CURSOS -->
+                <section>
+                    <h3 class="section-title">Outros Cursos</h3>
+                    <hr class="section-divider">
+                    
+                    <div class="course-item">
+                        <div class="course-top">
+                            <span class="course-title">A liberação cirúrgica dos freios orais do bebê</span>
+                            <span class="course-date">2025</span>
+                        </div>
+                    </div>
+                    <div class="course-item">
+                        <div class="course-top">
+                            <span class="course-title">Mentoria art vip em resina composta anterior</span>
+                            <span class="course-date">2025</span>
+                        </div>
+                    </div>
+                    <div class="course-item">
+                        <div class="course-top">
+                            <span class="course-title">Hands-on: Instrumentação Mecanizada</span>
+                            <span class="course-date">2023</span>
+                        </div>
+                    </div>
+                    <div class="course-item">
+                        <div class="course-top">
+                            <span class="course-title">Hands-on "Desafios da técnica Exodôntica: como simplificar?"</span>
+                            <span class="course-date">2023</span>
+                        </div>
+                    </div>
+                    <div class="course-item">
+                        <div class="course-top">
+                            <span class="course-title">Hands-on: Anatomia e escultura em dentes posteriores</span>
+                            <span class="course-date">2023</span>
+                        </div>
+                    </div>
+                    <div class="course-item">
+                        <div class="course-top">
+                            <span class="course-title">Curso de princípios de biópsias e suturas</span>
+                            <span class="course-date">2022</span>
+                        </div>
+                    </div>
+                </section>
+                
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="right-col">
+                
+                <!-- EXPERIÊNCIA PROFISSIONAL -->
+                <section>
+                    <h3 class="section-title">Experiência Profissional</h3>
+                    <hr class="section-divider">
+                    
+                    <!-- Experiência Atual -->
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <span class="exp-title">Cirurgiã-dentista - Clínica Geral</span>
+                            <span class="exp-date">MAR 2026 - ATUALMENTE</span>
+                        </div>
+                        <span class="exp-company">Clínica Odontoart</span>
+                        <ul class="exp-desc">
+                            <li>Atendimento clínico odontológico e realização de procedimentos gerais em pacientes.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Item 1 -->
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <span class="exp-title">Cirurgiã-dentista - Clínica Geral</span>
+                            <span class="exp-date">JAN 2025 - AGO 2025</span>
+                        </div>
+                        <span class="exp-company">Clínica Amor saúde</span>
+                        <ul class="exp-desc">
+                            <li>Realização de consultas odontológicas gerais, incluindo diagnóstico e tratamento.</li>
+                            <li>Execução de procedimentos como restaurações, extrações e acessos dentários, cirurgias gengivais, raspagem e aplicação de flúor e etc.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <span class="exp-title">Estágio</span>
+                            <span class="exp-date">2023 - 2024</span>
+                        </div>
+                        <span class="exp-company">Hospital Batista Memorial, HBM</span>
+                        <ul class="exp-desc">
+                            <li>A Liga da Cirurgia teve natureza teórica e prática (seminários, aulas teóricas e estágio hospitalar).</li>
+                            <li>Vivência clínica supervisionada em cirurgia oral menor e prótese dentária.</li>
+                            <li>Executar tarefas administrativas variadas, incluindo organizações de reuniões e hands-on.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <span class="exp-title">Estágio (bolsista)</span>
+                            <span class="exp-date">2021 - 2022</span>
+                        </div>
+                        <span class="exp-company">Instituto do Câncer do Ceará, ICC</span>
+                        <ul class="exp-desc">
+                            <li>Atuação em pesquisa clínica, análise/tabulação de dados de pesquisa (Excel).</li>
+                        </ul>
+                    </div>
+                </section>
+                
+                <!-- HABILIDADES (Adicionado ao final da coluna direita para distribuir o conteúdo) -->
+                <section style="margin-top: 1rem;">
+                    <h3 class="section-title">Habilidades</h3>
+                    <hr class="section-divider">
+                    
+                    <ul class="exp-desc" style="list-style-type: none; margin-left: 0;">
+                        <li style="margin-bottom: 0.8rem;">• Excelente comunicação com pacientes e trabalho em equipe, com experiência dos estágios curriculares extramuros no CEO Messejana e no Hospital e Maternidade dra. Zilda Arns Neumann.</li>
+                        <li style="margin-bottom: 0.8rem;">• Desenvolvimento de habilidades práticas em procedimentos cirúrgicos odontológicos, como exodontias e biópsias.</li>
+                        <li style="margin-bottom: 0.8rem;">• Aprofundamento teórico e prático em prótese dentária, incluindo planejamento e execução de reabilitações orais.</li>
+                        <li style="margin-bottom: 0.8rem;">• Habilidades em endontia, dentística, periodontia e clareamento dentário.</li>
+                    </ul>
+                </section>
+                
+            </div>
+            
+        </div>
+    </div>
+
+</body>
+</html>

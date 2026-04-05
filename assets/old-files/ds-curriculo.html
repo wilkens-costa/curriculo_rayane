@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design System & Currículo | Dra. Luzia Rayane</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           DESIGN SYSTEM TOKENS
+           ========================================================================== */
+        :root {
+            /* Color Palette */
+            --primary: #0D9488;         /* Teal - Trust, Health */
+            --primary-light: #5EEAD4;
+            --primary-dark: #0F766E;
+            --secondary: #0EA5E9;       /* Sky Blue - Freshness */
+            --accent: #F59E0B;          /* Amber - Warmth, Gold touch */
+            
+            /* Neutrals */
+            --bg-body: #F8FAFC;         /* Light grayish blue */
+            --bg-surface: rgba(255, 255, 255, 0.7); /* Glassmorphism base */
+            --text-main: #1E293B;       /* Dark slate for readability */
+            --text-muted: #64748B;
+            --white: #FFFFFF;
+            
+            /* Typography */
+            --font-headings: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2rem;
+            --space-xl: 3rem;
+            --space-2xl: 4rem;
+            
+            /* Shadows & Glassmorphism */
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            --glass-blur: blur(12px);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.4);
+            
+            /* Border Radius */
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ==========================================================================
+           GLOBAL UTILITIES
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background Dynamic Blobs for Premium Feel */
+        .bg-blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: float 10s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .blob-1 { top: -10%; left: -10%; width: 500px; height: 500px; background: var(--primary-light); }
+        .blob-2 { bottom: -10%; right: -10%; width: 600px; height: 600px; background: var(--secondary); opacity: 0.3; animation-delay: 2s; }
+        .blob-3 { top: 40%; left: 50%; width: 400px; height: 400px; background: rgba(94, 234, 212, 0.4); }
+
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-40px) scale(1.05); }
+        }
+
+        /* Typography Utilities */
+        h1, h2, h3, h4 {
+            font-family: var(--font-headings);
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        a:hover {
+            color: var(--primary-dark);
+        }
+
+        /* ==========================================================================
+           COMPONENTS
+           ========================================================================== */
+
+        /* Layout */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: var(--space-xl) var(--space-md);
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: var(--space-lg);
+        }
+
+        @media (max-width: 860px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Cards (Glassmorphism) */
+        .card {
+            background: var(--bg-surface);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-normal);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        /* Badges / Chips */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.3rem 0.8rem;
+            background: rgba(13, 148, 136, 0.1);
+            color: var(--primary-dark);
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            transition: var(--transition-fast);
+        }
+
+        .badge:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Timeline Items */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin-top: var(--space-md);
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            bottom: 0;
+            width: 2px;
+            background: rgba(13, 148, 136, 0.2);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: var(--space-lg);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -35px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.1);
+            transition: var(--transition-normal);
+        }
+
+        .timeline-item:hover::before {
+            background: var(--primary);
+            box-shadow: 0 0 0 6px rgba(13, 148, 136, 0.2);
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-family: var(--font-headings);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            margin-bottom: 0.2rem;
+        }
+
+        .timeline-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+        }
+
+        .timeline-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .timeline-desc li {
+            margin-bottom: 0.4rem;
+            margin-left: 1.2rem;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--text-main);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding-bottom: 0.8rem;
+        }
+
+        .section-title i {
+            color: var(--primary);
+            background: rgba(13, 148, 136, 0.1);
+            padding: 0.6rem;
+            border-radius: var(--radius-md);
+            font-size: 1.1rem;
+        }
+
+        /* Profile Details styling */
+        .profile-header {
+            text-align: center;
+            margin-bottom: var(--space-lg);
+        }
+
+        .profile-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            margin: 0 auto var(--space-md);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            box-shadow: var(--shadow-md);
+            border: 4px solid var(--white);
+            font-family: var(--font-headings);
+        }
+
+        .profile-name {
+            font-size: 2rem;
+            line-height: 1.2;
+            margin-bottom: 0.3rem;
+        }
+
+        .profile-role {
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: var(--space-md);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .contact-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .contact-list i {
+            color: var(--primary);
+            width: 20px;
+            text-align: center;
+        }
+        
+        .contact-list strong {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        /* Animations */
+        .fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic Background Biobs -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <div class="container fade-in-up">
+        <div class="grid-layout">
+            
+            <!-- SIDEBAR: PROFILE & CONTACT (Left Column) -->
+            <aside class="sidebar fade-in-up delay-1">
+                <div class="card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">LR</div>
+                        <h1 class="profile-name text-gradient">Luzia Rayane</h1>
+                        <div class="profile-role">Cirurgiã-Dentista</div>
+                    </div>
+
+                    <h2 class="section-title" style="font-size: 1.2rem; margin-top: 2rem;">
+                        <i class="fa-solid fa-address-card"></i> Contato
+                    </h2>
+                    <ul class="contact-list">
+                        <li><i class="fa-solid fa-envelope"></i> drarayanegomes.odonto@gmail.com</li>
+                        <li><i class="fa-brands fa-whatsapp"></i> (85) 99630-9485</li>
+                        <li><i class="fa-solid fa-location-dot"></i> José Walter - Fortaleza, CE</li>
+                        <li><i class="fa-solid fa-id-card"></i> <strong>CRO/CE:</strong> 16735</li>
+                    </ul>
+
+                    <h2 class="section-title" style="font-size: 1.2rem; margin-top: 2rem;">
+                        <i class="fa-solid fa-earth-americas"></i> Idiomas
+                    </h2>
+                    <ul class="contact-list">
+                        <li><strong>Português:</strong> Nativo</li>
+                        <li><strong>Inglês:</strong> Intermediário</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- MAIN CONTENT (Right Column) -->
+            <main class="main-content">
+                
+                <!-- PERFIL -->
+                <section class="card fade-in-up delay-2" style="margin-bottom: var(--space-lg);">
+                    <h2 class="section-title"><i class="fa-solid fa-user-doctor"></i> Perfil Profissional</h2>
+                    <p style="color: var(--text-muted); font-size: 1rem; line-height: 1.7;">
+                        Dentista com sólida formação acadêmica e experiência prática em atendimento clínico, diagnóstico, e tratamentos odontológicos voltados para a saúde bucal. Com habilidade em trabalhar com equipes multidisciplinares, orientando pacientes sobre cuidados preventivos. Proativa, detalhista e apaixonada por transformar sorrisos e melhorar a qualidade de vida dos pacientes.
+                    </p>
+                </section>
+
+                <!-- EXPERIÊNCIA -->
+                <section class="card fade-in-up delay-3" style="margin-bottom: var(--space-lg);">
+                    <h2 class="section-title"><i class="fa-solid fa-briefcase"></i> Experiência Profissional</h2>
+                    <div class="timeline">
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-date">Jan 2025 - Ago 2025</div>
+                            <h3 class="timeline-title">Cirurgiã-dentista - Clínica Geral</h3>
+                            <div class="timeline-subtitle">Clínica Amor Saúde</div>
+                            <ul class="timeline-desc">
+                                <li>Realização de consultas odontológicas gerais, incluindo diagnóstico e tratamento.</li>
+                                <li>Execução de procedimentos como restaurações, extrações e acessos dentários, cirurgias gengivais, raspagem e aplicação de flúor.</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-date">2023 - 2024</div>
+                            <h3 class="timeline-title">Estágio</h3>
+                            <div class="timeline-subtitle">Hospital Batista Memorial, HBM</div>
+                            <ul class="timeline-desc">
+                                <li>Participação na Liga da Cirurgia (seminários, aulas teóricas e estágio hospitalar).</li>
+                                <li>Vivência clínica supervisionada em cirurgia oral menor e prótese dentária.</li>
+                                <li>Execução de tarefas administrativas variadas, incluindo organização de reuniões e hands-on.</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-date">2021 - 2022</div>
+                            <h3 class="timeline-title">Estágio (Bolsista)</h3>
+                            <div class="timeline-subtitle">Instituto do Câncer do Ceará, ICC</div>
+                            <ul class="timeline-desc">
+                                <li>Atuação em pesquisa clínica e análise/tabulação de dados de pesquisa utilizando Excel.</li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- FORMAÇÃO & HABILIDADES -->
+                <div style="display: grid; grid-template-columns: 1fr; gap: var(--space-lg);" class="fade-in-up delay-4">
+                    
+                    <section class="card">
+                        <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Formação Acadêmica</h2>
+                        <div class="timeline" style="margin-top: 1rem;">
+                            <div class="timeline-item" style="margin-bottom: 0;">
+                                <div class="timeline-date">Conclusão: 2024</div>
+                                <h3 class="timeline-title">Cirurgiã-dentista</h3>
+                                <div class="timeline-subtitle">Centro Universitário Christus (UNICHRISTUS)</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card">
+                        <h2 class="section-title"><i class="fa-solid fa-star"></i> Principais Habilidades</h2>
+                        <div style="margin-bottom: 1rem;">
+                            <span class="badge">Atendimento Clínico</span>
+                            <span class="badge">Diagnóstico</span>
+                            <span class="badge">Exodontias</span>
+                            <span class="badge">Biópsias</span>
+                            <span class="badge">Prótese Dentária</span>
+                            <span class="badge">Reabilitação Oral</span>
+                            <span class="badge">Endodontia</span>
+                            <span class="badge">Dentística</span>
+                            <span class="badge">Periodontia</span>
+                            <span class="badge">Clareamento Dentário</span>
+                        </div>
+                        <ul class="timeline-desc" style="list-style: none; padding: 0;">
+                            <li style="margin-left: 0; display: flex; gap: 10px; margin-bottom: 8px;">
+                                <i class="fa-solid fa-check" style="color: var(--primary); margin-top: 4px;"></i> 
+                                Excelente comunicação com pacientes e trabalho em equipe (CEO Messejana e Hospital Dra. Zilda Arns Neumann).
+                            </li>
+                        </ul>
+                    </section>
+
+                    <section class="card">
+                        <h2 class="section-title"><i class="fa-solid fa-award"></i> Cursos e Certificações</h2>
+                        <div class="timeline" style="margin-top: 1rem;">
+                            <div class="timeline-item">
+                                <div class="timeline-date">2025</div>
+                                <h3 class="timeline-title" style="font-size: 1rem;">Mentoria Art VIP em Resina Composta Anterior</h3>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">2023</div>
+                                <h3 class="timeline-title" style="font-size: 1rem;">Hands-on "Desafios da técnica Exodôntica: como simplificar?"</h3>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">2023</div>
+                                <h3 class="timeline-title" style="font-size: 1rem;">Hands-on: Instrumentação Mecanizada</h3>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">2023</div>
+                                <h3 class="timeline-title" style="font-size: 1rem;">Hands-on: Anatomia e escultura em dentes posteriores</h3>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">2023</div>
+                                <h3 class="timeline-title" style="font-size: 1rem;">A liberação cirúrgica dos freios orais do bebê</h3>
+                            </div>
+                            <div class="timeline-item" style="margin-bottom: 0;">
+                                <div class="timeline-date">2022</div>
+                                <h3 class="timeline-title" style="font-size: 1rem;">Curso de princípios de biópsias e suturas</h3>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
